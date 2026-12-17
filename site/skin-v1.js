@@ -22,19 +22,19 @@ var SLIDES=[
  {id:'35115',t:'Metais que<br>acendem o espa\u00e7o',s:'Acabamentos Gold, Red Gold, Black e Cromado, com garantia de f\u00e1brica Deca.',u:'/metais-'},
  {id:'44393',t:'Design<br>assinado',s:'Pe\u00e7as de Jader Almeida, Arthur Casas, Ricardo Bello Dias e Osvaldo Tenorio.',u:'/linhas-assinadas'},
  {id:'51579',t:'Superf\u00edcies<br>de grande formato',s:'Porcelanatos com pre\u00e7o por m\u00b2 no site e reserva do lote pelo WhatsApp.',u:'/porcelanatos',tile:1,m2:1},
- {id:'43632',t:'Outlet<br>Ornamentare',s:'Pe\u00e7as com pre\u00e7o de oportunidade, enquanto durar o estoque.',u:'/outlet-',np:1}
+ {id:'34966',t:'Outlet<br>Ornamentare',s:'Pe\u00e7as com pre\u00e7o de oportunidade, enquanto durar o estoque.',u:'/outlet-',np:1}
 ];
-var TILES=[{id:'51393'},{id:'37453'},{id:'44393'},{id:'51573',tile:1},{id:'43632'}];
+var TILES=[{id:'51393'},{id:'37453'},{id:'44393'},{id:'51573',tile:1},{id:'34966'}];
 function el(h){var t=d.createElement('div');t.innerHTML=h.trim();return t.firstChild}
 function fm(v){v=+v;return 'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
 function q(s,r){return (r||d).querySelector(s)}
 function qa(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s))}
-var cache={};try{cache=JSON.parse(sessionStorage.getItem('s-prod-v1')||'{}')}catch(e){}
+var cache={};try{cache=JSON.parse(sessionStorage.getItem('s-prod-v2')||'{}')}catch(e){}
 function prod(id){
  if(cache[id]&&cache[id].t>Date.now()-9e5)return Promise.resolve(cache[id]);
  return fetch('/web_api/products/'+id).then(function(r){return r.json()}).then(function(j){var p=j.Product||{};var im=(p.ProductImage&&p.ProductImage[0])||{};
   var o={t:Date.now(),n:p.name||'',p:+p.price||0,pp:+p.promotional_price||0,img:im.https||'',u:(p.url&&p.url.https)||'',a:p.available};
-  cache[id]=o;try{sessionStorage.setItem('s-prod-v1',JSON.stringify(cache))}catch(e){}return o});
+  cache[id]=o;try{sessionStorage.setItem('s-prod-v2',JSON.stringify(cache))}catch(e){}return o});
 }
 function curPrice(o){return o.pp>0&&o.pp<o.p?o.pp:o.p}
 function inst(p){var n=Math.min(6,Math.floor(p/100+1e-9));return n>=2?'em at\u00e9 '+n+'x sem juros \u00b7 5% off no Pix':'5% off no Pix'}
@@ -100,7 +100,7 @@ function pdp(){
  var sh=q('main .o-showcase h2');if(sh)sh.textContent='Parecidos com este';
 }
 /* ---------- categoria ---------- */
-function cat(){var cb=q('.o-cat-body'),sd=q('.o-side');if(cb&&sd&&sd.parentNode!==cb){cb.insertBefore(sd,cb.firstChild);cb.classList.add('s-hasside');var sl=q('.o-selo-dep',sd);if(sl)sl.parentNode.removeChild(sl)}var fb=q('.o-filter-btn');var f=cb&&cb.classList.contains('s-hasside')?sd:q('.o-filters');if(fb&&f&&!fb.getAttribute('data-s')){fb.setAttribute('data-s','1');fb.addEventListener('click',function(e){if(window.matchMedia('(max-width:900px)').matches){e.stopPropagation();e.preventDefault();f.classList.toggle('s-open')}},true)}}
+function cat(){var cb=q('.o-cat-body'),sd=q('.o-side');if(cb&&sd&&sd.parentNode!==cb){cb.insertBefore(sd,cb.firstChild);cb.classList.add('s-hasside');H.classList.add('s-side');var sl=q('.o-selo-dep',sd);if(sl)sl.parentNode.removeChild(sl)}var b2=q('.o-bar2');if(b2&&sd&&!q('.s-depbtn',b2)){var bt=d.createElement('button');bt.type='button';bt.className='s-depbtn';bt.textContent='Departamentos e acabamentos';bt.onclick=function(){sd.classList.toggle('s-open')};b2.insertBefore(bt,b2.firstChild)}var fb=q('.o-filter-btn');var f=cb&&cb.classList.contains('s-hasside')?sd:q('.o-filters');if(fb&&f&&!fb.getAttribute('data-s')){fb.setAttribute('data-s','1');fb.addEventListener('click',function(e){if(window.matchMedia('(max-width:900px)').matches){e.stopPropagation();e.preventDefault();f.classList.toggle('s-open')}},true)}}
 /* ---------- rodape ---------- */
 function footer(){
  var ft=q('.o-footer');if(!ft||q('.s-foot'))return;
